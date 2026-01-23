@@ -10,7 +10,7 @@ class ControlByWebAPI:
         async with aiohttp.ClientSession(auth=self.auth) as session:
             async with session.get(f"{self.base_url}/state.json") as resp:
                 resp.raise_for_status()
-                return await resp.json()
+                return await resp.json(content_type=None)
 
     async def set_relay(self, relay, state):
         value = 1 if state else 0
