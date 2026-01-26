@@ -1,7 +1,9 @@
 DOMAIN = "controlbyweb"
+DEFAULT_PORT = 80
+UPDATE_INTERVAL = 10
 
-CONF_HOST = "host"
-CONF_USERNAME = "username"
-CONF_PASSWORD = "password"
-
-DEFAULT_SCAN_INTERVAL = 5
+SUPPORTED_MODELS = [
+    "webrelay_quad",
+    "webrelay_10",
+    "x401",
+]

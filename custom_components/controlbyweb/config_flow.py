@@ -1,19 +1,24 @@
 from homeassistant import config_entries
 import voluptuous as vol
-from .const import DOMAIN, CONF_HOST, CONF_USERNAME, CONF_PASSWORD
+
+from .const import DOMAIN
+
 
 class ControlByWebConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+    VERSION = 1
+
     async def async_step_user(self, user_input=None):
-        if user_input:
+        if user_input is not None:
             return self.async_create_entry(
-                title=user_input[CONF_HOST],
-                data=user_input
+                title=user_input["host"],
+                data=user_input,
             )
 
-        schema = vol.Schema({
-            vol.Required(CONF_HOST): str,
-            vol.Optional(CONF_USERNAME): str,
-            vol.Optional(CONF_PASSWORD): str,
-        })
+        schema = vol.Schema(
+            {
+                vol.Required("host"): str,
+                vol.Optional("port", default=80): int,
+            }
+        )
 
         return self.async_show_form(step_id="user", data_schema=schema)

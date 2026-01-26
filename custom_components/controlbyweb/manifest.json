@@ -1,8 +1,9 @@
 {
   "domain": "controlbyweb",
-  "name": "ControlByWeb",
+  "name": "ControlByWeb Devices",
   "version": "1.0.0",
   "documentation": "https://github.com/Scott-mk1/Webrelay_HACS_Plugin",
+  "requirements": [],
   "codeowners": ["@Scott-mk1"],
   "config_flow": true,
   "iot_class": "local_polling"
