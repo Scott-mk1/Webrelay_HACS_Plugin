@@ -7,7 +7,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     switches = [
         ControlByWebRelay(coordinator, key)
         for key in coordinator.data
-        if key.startswith("relay")
+        if key.startswith("relay") and key.endswith("state")
     ]
 
     async_add_entities(switches)
@@ -23,11 +23,11 @@ class ControlByWebRelay(SwitchEntity):
         return self.coordinator.data[self.key] == "1"
 
     async def async_turn_on(self, **kwargs):
-        relay = self.key.replace("relay", "")
+        relay = self.key.replace("relay", "").replace("state", "")
         await self.coordinator.api.set_relay(relay, True)
         await self.coordinator.async_request_refresh()
 
     async def async_turn_off(self, **kwargs):
-        relay = self.key.replace("relay", "")
+        relay = self.key.replace("relay", "").replace("state", "")
         await self.coordinator.api.set_relay(relay, False)
         await self.coordinator.async_request_refresh()
