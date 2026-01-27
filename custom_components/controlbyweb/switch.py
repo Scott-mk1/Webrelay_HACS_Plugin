@@ -1,5 +1,7 @@
 import asyncio
+
 from homeassistant.components.switch import SwitchEntity
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 
@@ -15,12 +17,15 @@ async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities(switches)
 
 
-class ControlByWebRelaySwitch(SwitchEntity):
+class ControlByWebRelaySwitch(CoordinatorEntity, SwitchEntity):
     def __init__(self, coordinator, key):
-        self.coordinator = coordinator
+        super().__init__(coordinator)
         self.key = key
-        self._attr_name = key
-        self._attr_unique_id = f"{coordinator.host}_{key}"
+
+        relay_num = key.replace("relay", "").replace("state", "")
+
+        self._attr_name = f"Relay {relay_num}"
+        self._attr_unique_id = f"{coordinator.host}_relay_{relay_num}"
 
     @property
     def is_on(self):
